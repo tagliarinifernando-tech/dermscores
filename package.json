@@ -1,7 +1,7 @@
 {
   "name": "dermscores",
   "version": "0.1.0",
-  "description": "Validated, dependency-free calculators for dermatology severity scores (PASI, EASI and more).",
+  "description": "Tested, dependency-free calculators for dermatology severity scores (PASI, EASI and more).",
   "keywords": [
     "dermatology",
     "psoriasis",

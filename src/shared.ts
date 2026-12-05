@@ -72,6 +72,11 @@ export function round1(value: number): number {
   return Math.round(Number((value * 10).toPrecision(12))) / 10;
 }
 
+/** Rounds to two decimal places, avoiding floating-point artefacts. */
+export function round2(value: number): number {
+  return Math.round(Number((value * 100).toPrecision(12))) / 100;
+}
+
 export function assertInSet(
   value: number,
   allowed: readonly number[],
