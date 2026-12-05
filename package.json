@@ -13,6 +13,14 @@
   ],
   "license": "MIT",
   "author": "Fernando Tagliarini",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tagliarinifernando-tech/dermscores.git"
+  },
+  "homepage": "https://github.com/tagliarinifernando-tech/dermscores#readme",
+  "bugs": {
+    "url": "https://github.com/tagliarinifernando-tech/dermscores/issues"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
