@@ -38,7 +38,7 @@ result.regions; // { head: 1.2, upperLimbs: 4.2, trunk: 8.4, lowerLimbs: 18 }
 import { easi } from "dermscores";
 
 const result = easi({
-  ageGroup: "8-and-over", // or "under-8" for paediatric weights
+  ageGroup: "8-and-over", // required: or "under-8" (0 to 7 years) for paediatric weights
   headNeck:   { erythema: 2, edemaPapulation: 1, excoriation: 2, lichenification: 1, area: 2 },
   upperLimbs: { erythema: 2, edemaPapulation: 1, excoriation: 1, lichenification: 1, area: 3 },
   trunk:      { erythema: 1, edemaPapulation: 1, excoriation: 1, lichenification: 1, area: 2 },
@@ -58,6 +58,8 @@ percentImprovement(20, 5);    // 75
 achievedResponse(20, 5, 75);  // true  (PASI 75)
 achievedResponse(20, 5, 90);  // false (PASI 90)
 ```
+
+`percentImprovement` is rounded to one decimal place for display, but `achievedResponse` decides on the exact, unrounded improvement. For example, going from 20.1 to 5.03 is a 74.97% improvement: it is shown as 75 but does **not** count as PASI 75. This is deliberate, so a patient is never classified as a responder by rounding.
 
 Invalid inputs throw a `ScoreInputError` naming the field that is out of range.
 

@@ -1,4 +1,4 @@
-import { AreaScore, assertInSet, round2 } from "./shared.js";
+import { AreaScore, ScoreInputError, assertInSet, round2 } from "./shared.js";
 
 /**
  * EASI - Eczema Area and Severity Index.
@@ -33,8 +33,12 @@ export interface EasiRegionInput {
 }
 
 export type EasiInput = Record<EasiRegion, EasiRegionInput> & {
-  /** Defaults to "8-and-over". */
-  ageGroup?: EasiAgeGroup;
+  /**
+   * Required. "under-8" (0 to 7 years) uses the paediatric weights,
+   * "8-and-over" the adult weights. There is no default, so adult weights
+   * are never applied to a child by omission.
+   */
+  ageGroup: EasiAgeGroup;
 };
 
 export type EasiSeverityBand =
@@ -91,13 +95,13 @@ export function easiSeverityBand(score: number): EasiSeverityBand {
 }
 
 export function easi(input: EasiInput): EasiResult {
-  const ageGroup = input.ageGroup ?? "8-and-over";
-  const weights = EASI_WEIGHTS[ageGroup];
-  if (!weights) {
-    throw new RangeError(
-      `ageGroup must be "8-and-over" or "under-8" (received ${String(ageGroup)}).`
+  const ageGroup = input.ageGroup;
+  if (ageGroup !== "8-and-over" && ageGroup !== "under-8") {
+    throw new ScoreInputError(
+      `ageGroup is required and must be "8-and-over" or "under-8" (received ${String(ageGroup)}).`
     );
   }
+  const weights = EASI_WEIGHTS[ageGroup];
 
   const regions = {} as Record<EasiRegion, number>;
   let total = 0;
