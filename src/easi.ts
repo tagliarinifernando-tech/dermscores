@@ -1,4 +1,4 @@
-import { AreaScore, assertInSet, round1 } from "./shared.js";
+import { AreaScore, assertInSet, round2 } from "./shared.js";
 
 /**
  * EASI - Eczema Area and Severity Index.
@@ -46,7 +46,7 @@ export type EasiSeverityBand =
   | "very-severe";
 
 export interface EasiResult {
-  /** Total EASI, 0 to 72, rounded to one decimal place. */
+  /** Total EASI, 0 to 72, with two decimal places (exact). */
   score: number;
   /** Contribution of each region to the total. */
   regions: Record<EasiRegion, number>;
@@ -117,10 +117,13 @@ export function easi(input: EasiInput): EasiResult {
       weights[region] *
       (r.erythema + r.edemaPapulation + r.excoriation + r.lichenification) *
       r.area;
-    regions[region] = round1(value);
+    regions[region] = round2(value);
     total += value;
   }
 
-  const score = round1(total);
+  // Two decimal places keep EASI exact: weights (0.1-0.4) x half-point sums x
+  // integer area scores are always multiples of 0.05, so no rounding is lost
+  // and the band is assigned from the exact score.
+  const score = round2(total);
   return { score, regions, band: easiSeverityBand(score), reference: EASI_REFERENCE };
 }

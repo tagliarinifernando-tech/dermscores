@@ -2,7 +2,7 @@
 
 [English](README.md) | **Português (Brasil)**
 
-Calculadoras validadas e sem dependências para escores de gravidade em dermatologia.
+Calculadoras testadas e sem dependências para escores de gravidade em dermatologia.
 
 Escrita em TypeScript, mantida por um dermatologista com título de especialista e testada com exemplos resolvidos. Cada função devolve o escore junto com a referência publicada que ela implementa.
 

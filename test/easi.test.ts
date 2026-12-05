@@ -45,9 +45,9 @@ describe("easi", () => {
 
   it("accepts half points", () => {
     const half = { ...clear, erythema: 1.5, area: 1 } as const;
-    // trunk: 0.3 x 1.5 x 1 = 0.45 -> 0.5
+    // trunk: 0.3 x 1.5 x 1 = 0.45 (kept with two decimals)
     const r = easi({ headNeck: clear, upperLimbs: clear, trunk: half, lowerLimbs: clear });
-    expect(r.score).toBe(0.5);
+    expect(r.score).toBe(0.45);
     expect(r.band).toBe("almost-clear");
   });
 
@@ -56,6 +56,19 @@ describe("easi", () => {
     expect(() => easi({ headNeck: bad, upperLimbs: clear, trunk: clear, lowerLimbs: clear })).toThrow(
       /headNeck\.lichenification/
     );
+  });
+});
+
+describe("easi keeps two decimals", () => {
+  it("reports 7.05 exactly and classifies it as moderate", () => {
+    // headNeck:   0.1 x 0.5 x 1 = 0.05
+    // lowerLimbs: 0.4 x 3.5 x 5 = 7.00
+    // total 7.05 (above 7.0) -> moderate
+    const lower = { erythema: 1, edemaPapulation: 1, excoriation: 1, lichenification: 0.5, area: 5 } as const;
+    const head = { erythema: 0.5, edemaPapulation: 0, excoriation: 0, lichenification: 0, area: 1 } as const;
+    const r = easi({ headNeck: head, upperLimbs: clear, trunk: clear, lowerLimbs: lower });
+    expect(r.score).toBe(7.05);
+    expect(r.band).toBe("moderate");
   });
 });
 
