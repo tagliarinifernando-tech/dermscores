@@ -1,5 +1,7 @@
 # dermscores
 
+**English** | [Português (Brasil)](README.pt-BR.md)
+
 Validated, dependency-free calculators for dermatology severity scores.
 
 Written in TypeScript, maintained by a board-certified dermatologist, and tested against worked examples. Each function returns the score together with the published reference it implements.
