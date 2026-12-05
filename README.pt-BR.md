@@ -38,7 +38,7 @@ result.regions; // { head: 1.2, upperLimbs: 4.2, trunk: 8.4, lowerLimbs: 18 }
 import { easi } from "dermscores";
 
 const result = easi({
-  ageGroup: "8-and-over", // ou "under-8" para os pesos pediátricos
+  ageGroup: "8-and-over", // obrigatório: ou "under-8" (0 a 7 anos) para os pesos pediátricos
   headNeck:   { erythema: 2, edemaPapulation: 1, excoriation: 2, lichenification: 1, area: 2 },
   upperLimbs: { erythema: 2, edemaPapulation: 1, excoriation: 1, lichenification: 1, area: 3 },
   trunk:      { erythema: 1, edemaPapulation: 1, excoriation: 1, lichenification: 1, area: 2 },
@@ -58,6 +58,8 @@ percentImprovement(20, 5);    // 75
 achievedResponse(20, 5, 75);  // true  (PASI 75)
 achievedResponse(20, 5, 90);  // false (PASI 90)
 ```
+
+`percentImprovement` é arredondado para uma casa decimal para exibição, mas `achievedResponse` decide pela melhora exata, sem arredondar. Por exemplo, ir de 20,1 para 5,03 é uma melhora de 74,97%: ela aparece como 75, mas **não** conta como PASI 75. Isso é proposital, para que nenhum paciente seja classificado como respondedor por causa de arredondamento.
 
 Entradas inválidas lançam um `ScoreInputError` que indica o campo fora da faixa.
 
